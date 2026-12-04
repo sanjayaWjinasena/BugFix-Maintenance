@@ -186,4 +186,36 @@
   </data>
       </field>
     </record>
+
+    <!-- MNT reference number (assigned once at creation, see maintenance_request.create) -->
+    <record id="maintenance_request_form_reference" model="ir.ui.view">
+      <field name="name">maintenance.request.form.reference</field>
+      <field name="model">maintenance.request</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//div[hasclass('oe_title')]/label[@for='name']" position="before">
+          <h3 invisible="not reference"><field name="reference"/></h3>
+        </xpath>
+      </field>
+    </record>
+    <record id="maintenance_request_tree_reference" model="ir.ui.view">
+      <field name="name">maintenance.request.tree.reference</field>
+      <field name="model">maintenance.request</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='name']" position="before">
+          <field name="reference" optional="show"/>
+        </xpath>
+      </field>
+    </record>
+    <record id="maintenance_request_search_reference" model="ir.ui.view">
+      <field name="name">maintenance.request.search.reference</field>
+      <field name="model">maintenance.request</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='name']" position="after">
+          <field name="reference"/>
+        </xpath>
+      </field>
+    </record>
 </odoo>

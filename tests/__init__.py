@@ -1,1 +1,1 @@
-from . import test_module_integrity
+from . import test_maintenance_reference, test_module_integrity
