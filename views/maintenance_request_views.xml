@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_maintenance_requests" model="ir.actions.act_window">
+    <field name="name">Maintenance Requests</field>
+    <field name="res_model">maintenance.request</field>
+    <field name="view_mode">kanban,tree,form,pivot,graph,calendar,activity</field>
+    <field name="domain">[('maintenance_team_id', '=', active_id), ('maintenance_type', 'in', context.get('maintenance_type', ['preventive', 'corrective']))]</field>
+    <field name="context">{
+            'default_maintenance_team_id': active_id,
+        }</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">
+                Add a new maintenance request
+            </p><p>
+                Follow the process of the request and communicate with the collaborator.
+            </p>
+        </field>
+  </record>
+  <record id="view_maintenance_request_activity_2" model="ir.ui.view">
+    <field name="name">Default activity view for ir.model(689,)</field>
+    <field name="model">maintenance.request</field>
+    <field name="key">studio_customization.default_activity_vie_a2229fc7-c68c-4499-8d6d-40f805c9f25d</field>
+    <field name="type">activity</field>
+    <field name="priority">16</field>
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+      <activity string="Maintenance Request"><templates><div t-name="activity-box"><field name="name" modifiers="{&quot;required&quot;: true}"/></div></templates></activity>
+    </field>
+  </record>
+  <record id="view_equipment_request_form_inherit_2" model="ir.ui.view">
+    <field name="name">Odoo Studio: equipment.request.form customization</field>
+    <field name="model">maintenance.request</field>
+    <field name="key">studio_customization.odoo_studio_equipmen_d67f3394-a9ef-4052-87b7-48d8f04b6c20</field>
+    <field name="type">form</field>
+    <field name="priority">99</field>
+    <field name="mode">extension</field>
+    <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+    <field name="arch" type="xml">
+      <data>
+        
+        
+        <xpath expr="//form[1]/sheet[1]/div[not(@name)][1]" position="before">
+          <div name="button_box" class="oe_button_box">
+            
+          </div>
+        </xpath>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </data>
+    </field>
+  </record>
+  <record id="view_equipment_request_form_inherit" model="ir.ui.view">
+    <field name="name">Odoo Studio: equipment.request.form customization</field>
+    <field name="model">maintenance.request</field>
+    <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+      <data>
+          <xpath expr="//sheet" position="inside">
+            <field name="stage_id" invisible="1"/>
+          </xpath>
+
+        <xpath expr="//field[@name='employee_id']" position="replace">
+          <field name="create_uid"/>
+        </xpath>
+        <xpath expr="//button[@name='archive_equipment_request']" position="attributes">
+          <attribute name="studio_approval">False</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/div[not(@name)][1]" position="before">
+          <div name="button_box" class="oe_button_box">
+            <!-- STRIPPED unresolved action 1648 --></div>
+        </xpath>
+        <xpath expr="//field[@name='name']" position="attributes">
+          <attribute name="force_save">True</attribute>
+          <attribute name="readonly">1</attribute></xpath>
+        <xpath expr="//field[@name='equipment_id']" position="attributes">
+          <attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or ((stage_id == 2) or (stage_id == 5)))</attribute></xpath>
+        <!-- DROPPED xpath: //field[@name='category_id'] --><xpath expr="//field[@name='maintenance_type']" position="attributes">
+          <attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or ((stage_id == 2) or (stage_id == 5)))</attribute></xpath>
+        <xpath expr="//field[@name='production_id']" position="attributes">
+          <attribute name="force_save">True</attribute>
+          <attribute name="readonly">1</attribute></xpath>
+        <!-- DROPPED xpath: //field[@name='workorder_id'] --><xpath expr="//field[@name='maintenance_team_id']" position="attributes">
+          <attribute name="invisible">stage_id in [1]</attribute><attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or (stage_id == 2))</attribute></xpath>
+        <xpath expr="//field[@name='user_id']" position="attributes">
+          <attribute name="invisible">stage_id in [1]</attribute><attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or (stage_id == 2))</attribute></xpath>
+        <xpath expr="//field[@name='user_id']" position="after">
+          <field name="float_field_hmeW9"/>
+        </xpath>
+        <xpath expr="//field[@name='schedule_date']" position="attributes">
+          <attribute name="invisible">stage_id in [1]</attribute><attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or (stage_id == 2))</attribute></xpath>
+        <xpath expr="//field[@name='duration']" position="attributes">
+          <attribute name="invisible">stage_id in [1]</attribute><attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or (stage_id == 2))</attribute></xpath>
+        <xpath expr="//field[@name='priority']" position="attributes">
+          <attribute name="widget">radio</attribute>
+        <attribute name="readonly">(stage_id == 4) or ((stage_id == 3) or ((stage_id == 2) or (stage_id == 5)))</attribute><attribute name="required">1</attribute></xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]" position="after">
+          <group name="studio_group_xZrL9">
+            <group name="studio_group_xZrL9_left"/>
+            <group name="studio_group_xZrL9_right"/>
+          </group>
+        </xpath>
+        <xpath expr="//field[@name='description']" position="attributes">
+          <attribute name="string">Diagnosis Details</attribute>
+        <attribute name="invisible">1</attribute></xpath>
+        <xpath expr="//field[@name='description']" position="after">
+          <field name="diagnosis_details" string="Diagnosis Details"/>
+        </xpath>
+      </data>
+    </field>
+  </record>
+  <record id="view_equipment_request_form_button_2" model="ir.ui.view">
+    <field name="name">equipment.request.form_Button</field>
+    <field name="model">maintenance.request</field>
+    <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+      <data>
+          <xpath expr="//header/button[@name='archive_equipment_request']" position="after">
+            <!-- STRIPPED unresolved action 2320 --></xpath>
+          <!-- DROPPED xpath: //header/button[@name='2320'] --><!-- DROPPED xpath: //header/button[@name='2318'] --><!-- DROPPED xpath: //header/button[@name='2326'] --><!-- DROPPED xpath: //header/button[@name='2322'] --><xpath expr="//field[@name='stage_id']" position="attributes">
+            <attribute name="options">{'clickable': False}</attribute>
+          </xpath>
+        </data>
+    </field>
+  </record>
+    <record id="view_equipment_request_tree_inherit" model="ir.ui.view">
+      <field name="name">Odoo Studio: equipment.request.tree customization</field>
+      <field name="model">maintenance.request</field>
+      <field name="type">tree</field>
+      <field name="priority">160</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree"/>
+      <field name="mode">extension</field>
+      <field name="arch" type="xml">
+        <data>
+  <xpath expr="//tree[1]/field[@name='name']" position="after">
+    <field name="description" optional="show"/>
+    <field name="create_date" optional="show"/>
+  </xpath>
+  <xpath expr="//field[@name='request_date']" position="after">
+    <field name="schedule_date" optional="show"/>
+    <field name="close_date" optional="show"/>
+  </xpath>
+</data>
+      </field>
+    </record>
+    <record id="view_maintenance_request_activity" model="ir.ui.view">
+      <field name="name">Default activity view for ir.model(689,)</field>
+      <field name="model">maintenance.request</field>
+      <field name="type">activity</field>
+      <field name="arch" type="xml">
+        <activity string="Maintenance Request"><templates><div t-name="activity-box"><field name="name" required="1"/></div></templates></activity>
+      </field>
+    </record>
+    <record id="view_equipment_request_form_button" model="ir.ui.view">
+      <field name="name">equipment.request.form_Button</field>
+      <field name="model">maintenance.request</field>
+      <field name="type">form</field>
+      <field name="priority">99</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+      <field name="mode">extension</field>
+      <field name="arch" type="xml">
+        <data>
+    <xpath expr="//header/button[@name='archive_equipment_request']" position="after">
+      <!-- STRIPPED action button aid=2320 unresolvable -->
+    </xpath>
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    <xpath expr="//field[@name='stage_id']" position="attributes">
+      <attribute name="options">{'clickable': False}</attribute>
+    </xpath>
+  </data>
+      </field>
+    </record>
+
+    <!-- MNT reference number (assigned once at creation, see maintenance_request.create) -->
+    <record id="maintenance_request_form_reference" model="ir.ui.view">
+      <field name="name">maintenance.request.form.reference</field>
+      <field name="model">maintenance.request</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//div[hasclass('oe_title')]/label[@for='name']" position="before">
+          <h3 invisible="not reference"><field name="reference"/></h3>
+        </xpath>
+      </field>
+    </record>
+    <record id="maintenance_request_tree_reference" model="ir.ui.view">
+      <field name="name">maintenance.request.tree.reference</field>
+      <field name="model">maintenance.request</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='name']" position="before">
+          <field name="reference" optional="show"/>
+        </xpath>
+      </field>
+    </record>
+    <record id="maintenance_request_search_reference" model="ir.ui.view">
+      <field name="name">maintenance.request.search.reference</field>
+      <field name="model">maintenance.request</field>
+      <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='name']" position="after">
+          <field name="reference"/>
+        </xpath>
+      </field>
+    </record>
+</odoo>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Server actions ported from the Clear-DB snapshot. "MNT code gen" is replaced by
+       maintenance.request.create() (models/maintenance_request.py): numbering is now code. -->
+  <record id="action_mnt_req_inprogress" model="ir.actions.server">
+    <field name="name">MNT_REQ_inprogress</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">object_write</field>
+    <!-- Odoo 17 reads the target from update_path; without it the action fails with KeyError '' (Clear-DB: stage_id). -->
+    <field name="update_path">stage_id</field>
+    <field name="evaluation_type">value</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="update_field_id" ref="maintenance.field_maintenance_request__stage_id"/>
+    <field name="value" eval="str(ref('maintenance.stage_1'))"/>
+  </record>
+  <record id="action_mnt_req_planing" model="ir.actions.server">
+    <field name="name">MNT_REQ_planing</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">object_write</field>
+    <!-- Odoo 17 reads the target from update_path; without it the action fails with KeyError '' (Clear-DB: stage_id). -->
+    <field name="update_path">stage_id</field>
+    <field name="evaluation_type">value</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="update_field_id" ref="maintenance.field_maintenance_request__stage_id"/>
+    <field name="value">5</field>
+  </record>
+  <record id="action_mnt_req_repaired" model="ir.actions.server">
+    <field name="name">MNT_REQ_repaired</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">object_write</field>
+    <!-- Odoo 17 reads the target from update_path; without it the action fails with KeyError '' (Clear-DB: stage_id). -->
+    <field name="update_path">stage_id</field>
+    <field name="evaluation_type">value</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="update_field_id" ref="maintenance.field_maintenance_request__stage_id"/>
+    <field name="value" eval="str(ref('maintenance.stage_3'))"/>
+  </record>
+  <record id="action_mnt_req_scraped" model="ir.actions.server">
+    <field name="name">MNT_REQ_scraped</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">object_write</field>
+    <!-- Odoo 17 reads the target from update_path; without it the action fails with KeyError '' (Clear-DB: stage_id). -->
+    <field name="update_path">stage_id</field>
+    <field name="evaluation_type">value</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="update_field_id" ref="maintenance.field_maintenance_request__stage_id"/>
+    <field name="value" eval="str(ref('maintenance.stage_4'))"/>
+  </record>
+  <record id="action_mr_maintenance_repaired" model="ir.actions.server">
+    <field name="name">MR - Maintenance Repaired</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">object_write</field>
+    <!-- Odoo 17 reads the target from update_path; without it the action fails with KeyError '' (Clear-DB: stage_id). -->
+    <field name="update_path">stage_id</field>
+    <field name="evaluation_type">value</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="update_field_id" ref="maintenance.field_maintenance_request__stage_id"/>
+    <field name="value" eval="str(ref('maintenance.stage_3'))"/>
+  </record>
+  <record id="action_mr_maintenance_scrap" model="ir.actions.server">
+    <field name="name">MR - Maintenance Scrap</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">object_write</field>
+    <!-- Odoo 17 reads the target from update_path; without it the action fails with KeyError '' (Clear-DB: stage_id). -->
+    <field name="update_path">stage_id</field>
+    <field name="evaluation_type">value</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="update_field_id" ref="maintenance.field_maintenance_request__stage_id"/>
+    <field name="value" eval="str(ref('maintenance.stage_4'))"/>
+  </record>
+  <record id="action_mr_create_mr_from_maintenance_request" model="ir.actions.server">
+    <field name="name">MR - Create MR from Maintenance Request</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[if record.id: 
+
+  
+
+  mr = env['material_request'].create({'many2one_field_THFu6':record.id, 'journal_type':record.journal_type_1.id})  
+
+  
+
+  action = {
+
+            'name': 'RFQ',
+
+            'domain': [('id', '=', mr.id)],
+
+            'type': 'ir.actions.act_window',
+
+            'res_model': 'material_request',
+
+            'view_mode': 'tree,form',
+
+            'view_type': 'form',
+
+            'view_id': False,
+
+            'context': False,
+
+            } 
+
+
+
+
+
+]]></field>
+  </record>
+  <record id="action_mr_maintenance_in_progress" model="ir.actions.server">
+    <field name="name">MR - Maintenance In progress</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[if record.id:
+  if record.duration == False:
+    raise UserError('Duration must be specified.')
+    
+  if record.user_id.id == False:
+    raise UserError('Responsible user must be specified.')
+    
+  if record.schedule_date == False:
+    raise UserError('Schedule date must be specified.')
+    
+  if record.diagnosis_details == False:
+    raise UserError('Diagnosis details must be specified.')  
+    
+    
+  record.write({'stage_id':2})
+  
+  
+    
+
+
+]]></field>
+  </record>
+  <record id="action_mr_maintenance_planning" model="ir.actions.server">
+    <field name="name">MR - Maintenance Planning</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[if record.id:
+  if record.priority == False:
+    raise UserError('Priority level must be defined.')
+    
+  record.write({'stage_id':5})
+  
+  
+    
+
+
+]]></field>
+  </record>
+  <record id="action_mr_create_for_mnt_2" model="ir.actions.server">
+    <field name="name">MR create For MNT</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[env['material_request'].create({'many2one_field_THFu6':record.id })
+
+]]></field>
+  </record>
+  <record id="action_mr_create_for_mnt" model="ir.actions.server">
+    <field name="name">MR create For MNT</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[env['material_request'].create({'many2one_field_THFu6':record.id })
+
+]]></field>
+  </record>
+  <record id="action_validate_maintenance_request" model="ir.actions.server">
+    <field name="name">Validate Maintenance  Request</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="state">code</field>
+    <field name="usage">base_automation</field>
+    <field name="code"><![CDATA[if record.production_id.id:
+  if record.maintenance_type == 'preventive':
+    raise UserError('Preventive Maintenance Type is not Allowed for Manufacture Related Requests.')
+
+
+]]></field>
+  </record>
+  <!-- Automations ported from the Clear-DB snapshot ("MNT code gen" removed: numbering is code). -->
+  <record id="automation_97_validate_maintenance_request" model="base.automation">
+    <field name="name">Validate Maintenance  Request</field>
+    <field name="model_id" search="[('model', '=', 'maintenance.request')]"/>
+    <field name="trigger">on_create_or_write</field>
+    <field name="active" eval="True"/>
+    <!-- TODO: wire action_server_ids to actual server_action xmlids: [1637] -->
+  </record>
+    <data noupdate="1">
+    <record id="default_maintenance_request_integer_field_1Zbhs" model="ir.default">
+      <field name="field_id" ref="BugFix-Maintenance.field_maintenance_request__integer_field_1Zbhs"/>
+      <field name="json_value">"0"</field>
+    </record>
+    </data>
+</odoo>
